@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F2F4F1" />
+  <title>What I build with Grok</title>
+  <style>
+    :root {
+      --bg: #F2F4F1;
+      --bg-2: #E7EEEC;
+      --ink: #13202B;
+      --lede: #1D2D39;
+      --muted: #3A4A54;
+      --link: #0B5563;
+      --link-hover: #083F4A;
+      --line: #7D8984;
+      --card: #FFFFFF;
+      --card-border: #7D8984;
+      --callout: #DBE9E8;
+      --bar: #0B5563;
+      --live: #1F7A4D;
+      --chip: #E4EFED;
+      --shadow: 0 1px 2px rgba(19, 32, 43, 0.05), 0 8px 24px rgba(19, 32, 43, 0.06);
+      --shadow-hover: 0 2px 4px rgba(19, 32, 43, 0.06), 0 14px 32px rgba(19, 32, 43, 0.1);
+      --focus: #0B5563;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12181A;
+        --bg-2: #1A2426;
+        --ink: #E6EEEA;
+        --lede: #D0DAD6;
+        --muted: #B0BDB8;
+        --link: #7EC9C0;
+        --link-hover: #A4DDD6;
+        --line: #5E706C;
+        --card: #1A2325;
+        --card-border: #5E706C;
+        --callout: #1C2E2D;
+        --bar: #7EC9C0;
+        --live: #3DCC7A;
+        --chip: #243330;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+        --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.4);
+        --focus: #7EC9C0;
+      }
+      html { -webkit-font-smoothing: antialiased; }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 420px at 12% -10%, color-mix(in srgb, var(--bg-2) 80%, var(--bar) 20%), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    a:hover { color: var(--link-hover); }
+    a:active { transform: scale(0.96); }
+    a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 5.5rem;
+    }
+
+    .hero {
+      padding: 0 0 3.25rem;
+      margin: 0 0 2rem;
+      border-bottom: 0;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      display: block;
+      height: 2px;
+      margin-top: 3.1rem;
+      background: linear-gradient(90deg, var(--bar) 0%, var(--bar) 22%, var(--line) 100%);
+      border-radius: 2px;
+    }
+    .name {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      max-width: 14ch;
+      font-size: clamp(2.6rem, 8vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .lede {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--lede);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15.5rem) 1fr;
+      gap: 0.85rem 2rem;
+      margin: 0 0 1.15rem;
+      padding: 1.6rem 1.6rem 1.55rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 1.15rem;
+      box-shadow: var(--shadow);
+      transition-property: transform, box-shadow, border-color;
+      transition-duration: 180ms;
+      transition-timing-function: ease;
+    }
+    .project:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--bar) 35%, var(--card-border));
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent);
+      flex-shrink: 0;
+    }
+    .dot.open {
+      background: transparent;
+      border: 1.5px solid var(--muted);
+      box-shadow: none;
+    }
+    .meta a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0.15rem;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .body { min-width: 0; }
+    .body p, .body li { text-wrap: pretty; }
+    .body p { margin: 0 0 1rem; color: var(--lede); }
+    .body p:last-child { margin-bottom: 0; }
+
+    .callout {
+      margin: 1.15rem 0 1.2rem;
+      padding: 1.05rem 1.15rem 1.05rem 1.2rem;
+      background: var(--callout);
+      border-radius: 0.75rem;
+      box-shadow: inset 4px 0 0 var(--bar);
+    }
+    .callout p { margin: 0 0 0.85rem; color: var(--ink); }
+    .callout .note {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+
+    .stat {
+      display: inline;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 0.08em 0.45em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.15rem;
+    }
+    li { margin: 0 0 0.45rem; color: var(--lede); }
+    li::marker { color: var(--bar); }
+
+    .contact {
+      margin-top: 0.5rem;
+      padding: 1.7rem 1.6rem 1.6rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .contact h2 { margin-bottom: 0.95rem; }
+    .contact p {
+      margin: 0 0 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+    }
+    .contact a { font-weight: 500; }
+    .updated {
+      margin: 1.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 2.35rem 1rem 3.25rem; }
+      .hero { padding-bottom: 2.25rem; margin-bottom: 1.35rem; }
+      .hero::after { margin-top: 2.15rem; }
+      .project, .contact {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+        padding: 1.25rem 1.15rem 1.2rem;
+        border-radius: 1rem;
+      }
+      .project:hover { transform: none; }
+      h1 { max-width: none; }
+      .meta a { margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project, a {
+        transition: none;
+      }
+      .project:hover, a:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="name">Norris Marusca</p>
+      <h1>What I build with Grok</h1>
+      <p class="lede">I edit a live EV charger cost site with Grok Build cloud agents, run a fleet of Grok Bots under shared written rules, and operate an automated account that posts live Earth and space data on X. This page lists each project and links to the ones that are public.</p>
+    </header>
+
+    <article class="project">
+      <div class="meta">
+        <h2>Charge Cost</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Live</p>
+        <a href="https://chargercostbycity.com/">chargercostbycity.com</a>
+      </div>
+      <div class="body">
+        <p>ChargerCostByCity shows what it takes to install a home EV charger in 56 U.S. cities. For each city I publish the sourced permit fee, the utility rebate and the local electrician wage, and every figure links to the document it came from: city fee schedules, utility program pages and U.S. Bureau of Labor Statistics wage data. Where I can't find a source, the page says "data pending" instead of estimating.</p>
+        <div class="callout">
+          <p>The national range on the site is <span class="stat">$749 to $2,500</span> per install, with about <span class="stat">$1,700</span> as the typical case (Qmerit, labeled national wherever it appears). Of the <span class="stat">56 cities</span>, 20 have local permit-data ranges and 36 are labeled estimates.</p>
+          <p>The site's sitemap lists <span class="stat">361 pages</span>: the 56 city pages, their topic pages, and calculators and guides. The site's data is available as a <a href="https://chargercostbycity.com/data/">downloadable dataset</a> and a <a href="https://chargercostbycity.com/api/">data API</a>, and the <a href="https://chargercostbycity.com/methodology/">methodology page</a> explains every source.</p>
+          <p class="note">Counts taken from the live site on Dec 5, 2026.</p>
+        </div>
+        <p>I make changes to the site's code with Grok Build cloud agents. I give an agent a written brief with the exact pages, the sources to confirm and the pages it must not touch. It opens a pull request, I check the build against a clean build of the main branch, and nothing goes live until I approve it.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <h2>The Grok Bot fleet</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Running</p>
+      </div>
+      <div class="body">
+        <p>I run a fleet of Grok Bots. Each has one job: a scout that reads X for new AI capabilities and checks them against primary sources, a strategist that reviews decisions before I make them, bots that build and maintain websites, a game developer, and bots that run social data accounts.</p>
+        <p>They share a written set of house rules and a shared skill library. Three of the rules:</p>
+        <ul>
+          <li>No invented data. Every number carries a source and a date.</li>
+          <li>Nothing is published, posted, bought or sent without my explicit approval.</li>
+          <li>Coding goes to Grok Build cloud agents, and code the bots can't explain doesn't get merged.</li>
+        </ul>
+        <p>The fleet is how Charge Cost, Planet Pulse and my game work get researched, drafted and checked.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <h2>Planet Pulse</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Live</p>
+        <a href="https://x.com/PlanetPulseLive">@PlanetPulseLive</a>
+      </div>
+      <div class="body">
+        <p>Planet Pulse is an automated account on X that posts live Earth and space data from official USGS, NASA and NOAA feeds, along with a few other public sources. It covers earthquakes, wildfire detections, volcano alerts, tropical cyclones, aurora and solar storms, the ISS, and weekly climate readings such as Mauna Loa carbon dioxide.</p>
+        <p>Each post names its source, and the account's bio says it is automated and not safety advice. It has posted <span class="stat">148 times</span> as of Dec 5, 2026, several times a day.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <h2>The Land</h2>
+        <p class="status"><span class="dot open" aria-hidden="true"></span>In development, private</p>
+      </div>
+      <div class="body">
+        <p>The Land is an original, story-driven game I'm developing. It is at the prototype stage. I have built private, playable prototypes of the isometric camera, movement and controls, and I'm using them to tune how the game feels before I commit to a final engine.</p>
+        <p>It isn't public yet, so there is nothing to link.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <h2>Toybox and free-build experiments</h2>
+        <p class="status"><span class="dot open" aria-hidden="true"></span>Private</p>
+      </div>
+      <div class="body">
+        <p>Part of the fleet's time goes to small things I build because they are interesting: a phone-first dodgeball roguelike, a live Earth globe built on NASA wildfire detections, and a one-screen browser game I generated in Google's Pillowfort to see what that tool exports. All of it is in private testing, and I'm not linking any of it here.</p>
+      </div>
+    </article>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <p>X: <a href="https://x.com/luccychuccy">@luccychuccy</a></p>
+      <p>GitHub: <a href="https://github.com/norrismarusca-bit">github.com/norrismarusca-bit</a></p>
+      <p class="updated">Last updated Dec 5, 2026. Figures are from the live sites and accounts on that date.</p>
+    </section>
+  </div>
+</body>
+</html>
